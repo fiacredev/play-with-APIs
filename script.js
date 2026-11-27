@@ -1,4 +1,5 @@
-const API_URL="https://hacker-news.firebaseio.com/v0";
+
+const API_URL = "https://hacker-news.firebaseio.com/v0";
 
 let allStories = [];
 
@@ -9,20 +10,18 @@ const sortSelect = document.getElementById("sortSelect");
 const statusMessage = document.getElementById("statusMessage");
 const retryButton = document.getElementById("retryButton");
 
-// const fetch and validate response
-
-async function fetchData(url){
+// Fetch and validate API responses
+async function fetchData(url) {
     const response = await fetch(url);
 
-    if(!response.ok){
-        throw new Error(`API request failed: ${response.status}`)
+    if (!response.ok) {
+        throw new Error(`API request failed: ${response.status}`);
     }
 
     return await response.json();
 }
 
-
-// load community questions
+// Load community questions
 async function loadProblems() {
     container.textContent = "Loading discussions...";
     statusMessage.textContent = "";
@@ -70,8 +69,7 @@ async function loadProblems() {
     }
 }
 
-// display, search and sort discussions
-
+// Display, search and sort discussions
 function displayStories() {
     const keyword = searchInput.value.trim().toLowerCase();
 
@@ -79,34 +77,34 @@ function displayStories() {
         const title = story.title || "";
         const description = story.text || "";
 
-        return(
+        return (
             title.toLowerCase().includes(keyword) ||
-            description.toLowerCase().includes(keyword) 
+            description.toLowerCase().includes(keyword)
         );
     });
-    
+
     const sortOption = sortSelect.value;
 
-    if(sortOption === "comments"){
+    if (sortOption === "comments") {
         filteredStories.sort(
-            (a,b) =>(b.descendants || 0) - (a.descendants || 0)
+            (a, b) => (b.descendants || 0) - (a.descendants || 0)
         );
-    }else if (sortOption === "newest"){
+    } else if (sortOption === "newest") {
         filteredStories.sort(
-            (a,b) =>(b.time || 0) - (a.time || 0)
+            (a, b) => (b.time || 0) - (a.time || 0)
         );
     }
 
     container.replaceChildren();
 
-    if(filteredStories.length === 0){
-        container.textContent = 
-        "No discussions found. Try another keyword.";
-        statusMessage.textContent = "No Matching results.";
+    if (filteredStories.length === 0) {
+        container.textContent =
+            "No discussions found. Try another keyword.";
+        statusMessage.textContent = "No matching results.";
         return;
     }
 
-    filteredStories.forEach(story =>{
+    filteredStories.forEach(story => {
         const card = document.createElement("div");
         card.className = "problem-card";
 
@@ -115,42 +113,37 @@ function displayStories() {
 
         const details = document.createElement("p");
         details.textContent =
-        `by ${story.by || "Unknown"} | ${story.descendants || 0} comments`;
+            `By ${story.by || "Unknown"} | ${story.descendants || 0} comments`;
 
         const link = document.createElement("a");
-        link.href=
-                `https://news.ycombinator.com/item?id=${story.id}`;
-                link.target = "_blank";
-                link.rel = "noopener norerefferer";
-                link.textContent = "View Discussion";
+        link.href =
+            `https://news.ycombinator.com/item?id=${story.id}`;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.textContent = "View Discussion";
 
-                card.append(title, details, link);
-                container.appendChild(card);
-
+        card.append(title, details, link);
+        container.appendChild(card);
     });
 
-    statusMessage.textContent = 
-       `Showing ${filteredStories.length} discussions.`;
-
+    statusMessage.textContent =
+        `Showing ${filteredStories.length} discussions.`;
 }
 
-// search interaction
-
+// Search interaction
 searchButton.addEventListener("click", displayStories);
 
-searchInput.addEventListener("keyword", event =>{
-    if (event.key == "Enter"){
+searchInput.addEventListener("keydown", event => {
+    if (event.key === "Enter") {
         displayStories();
     }
-})
+});
 
+// Sorting interaction
+sortSelect.addEventListener("change", displayStories);
 
-// Sorting Interaction 
-sortSelect.addEventListener("change, displayStories");
-
-// retry interaction
+// Retry interaction
 retryButton.addEventListener("click", loadProblems);
 
-// start application
+// Start application
 loadProblems();
-

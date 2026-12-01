@@ -13,7 +13,7 @@ A community Q&A browser built with HTML, CSS, and vanilla JavaScript. It pulls r
 Open `index.html` in a browser, or serve it locally with `python3 -m http.server 8000`.
 
 ## Known issue
-The **Code Vibe report isn't working**. For a walkthrough of how the project works, watch the [YouTube video](YOUTUBE_LINK_HERE).
+The **Code Vibe report isn't working**. For a walkthrough of how the project works, watch the [YouTube video](https://youtu.be/DyGCsk_Lmr0?si=iH5VTH3dsl4Bb1hU).
 
 ## Tech
 HTML5, CSS3, JavaScript (Fetch API, async/await).
